@@ -1,0 +1,94 @@
+.wedding-calendar {
+  container-type: inline-size;
+  width: min(87%, 440px);
+  margin: 0 auto 36px;
+  color: var(--accent);
+  text-align: center;
+}
+.calendar-paper {
+  position: relative;
+  border-radius: 50cqw 50cqw 6px 6px;
+  padding: 2.3cqw 2.3cqw 4cqw;
+  border: 1px solid currentColor;
+  background: url('/paper.svg'), linear-gradient(115deg, #f9f4e9, #fffefa 50%, #faf5ec);
+  box-shadow: 0 16px 38px -14px #74532140, 0 4px 7px #785c3412;
+}
+.calendar-paper::before {
+  content: '';
+  position: absolute;
+  inset: 1.1cqw;
+  border-radius: inherit;
+  border: 1px solid #b68d485e;
+  pointer-events: none;
+}
+.ring-portrait {
+  position: relative;
+  aspect-ratio: 1.62;
+  overflow: hidden;
+  border-radius: 48cqw 48cqw 0 0;
+  background: #6b4b2d;
+  border-bottom: 2px solid var(--accent);
+}
+.ring-portrait img {
+  position: absolute;
+  width: 320%;
+  max-width: none;
+  top: 40%;
+  left: 50%;
+  transform: translate(-53.3%, -28.4%);
+}
+.ring-portrait time {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 17cqw 0 4.5cqw;
+  background: linear-gradient(transparent,#271809c7);
+  color: #fff9ed;
+  font: 500 3cqw/1.3 'DM Sans Variable', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .23em;
+}
+.calendar-paper h2 {
+  margin: 5cqw auto 3.7cqw;
+  font: 400 14cqw/1 'Pinyon Script', cursive;
+  text-transform: capitalize;
+}
+.calendar-paper small {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3.5cqw;
+  margin-top: 1.4cqw;
+  font: 500 3.2cqw/1 'DM Sans Variable', sans-serif;
+  letter-spacing: .33em;
+  padding-left: .33em;
+}
+.calendar-paper small::before, .calendar-paper small::after {
+  content: '';
+  width: 15cqw;
+  height: 1px;
+  background: linear-gradient(to right,transparent,currentColor);
+}
+.calendar-paper small::after { transform: scaleX(-1); }
+.month-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  padding: 0 5cqw;
+  font: 400 5.7cqw/1 'Cormorant Garamond', Georgia, serif;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.month-grid b {
+  border-bottom: 1px solid #b68d4859;
+  margin-bottom: 1.6cqw;
+  padding: 2.5cqw 0;
+  font: 600 2.65cqw/1 'DM Sans Variable', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .09em;
+}
+.month-grid div, .month-grid time {
+  display: grid;
+  place-items: center;
+  height: 10cqw;
+}
+.month-grid time > * { grid-area: 1 / 1; }
+.month-grid svg { width: 11cqw; height: 11cqw; filter: drop-shadow(0 2px 2px #93682636); }
+.month-grid span { z-index: 1; color: white; margin-top: .1cqw; }

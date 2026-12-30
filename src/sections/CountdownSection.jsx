@@ -1,87 +1,68 @@
-import { useEffect, useState } from "react";
-import { assetPath } from "../lib/assetPath";
+import { useEffect, useState } from 'react'
+import { CalendarPlus } from 'lucide-react'
+import { startTime, wedding } from '../lib/wedding'
 
-const weddingDate = new Date("2026-10-07T00:00:00+02:00").getTime();
-
-function getTimeLeft() {
-  const difference = Math.max(weddingDate - Date.now(), 0);
-
-  return {
-    days: Math.floor(difference / (1000 * 60 * 60 * 24)),
-    hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
-    minutes: Math.floor((difference / (1000 * 60)) % 60),
-    seconds: Math.floor((difference / 1000) % 60),
-  };
-}
-
-function CountdownBox({ value, label }) {
-  return (
-    <div className="flex min-w-0 flex-col items-center gap-2">
-      <div className="relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-lg border border-[#b68d48]/55 bg-[#f6f1e9] shadow-[0_12px_24px_rgb(80_72_58_/_0.08)]">
-        <span className="absolute left-0 top-0 h-px w-1/2 animate-[countdown-scan_2.4s_linear_infinite] bg-gradient-to-r from-transparent via-[#993e0a] to-transparent" />
-        <span className="font-['Geist',Arial,sans-serif] text-[1.7rem] font-bold leading-none text-[var(--frame-gold)]">
-          {String(value).padStart(2, "0")}
-        </span>
-      </div>
-      <span className="font-['Geist',Arial,sans-serif] text-[0.625rem] font-semibold uppercase tracking-[0.14em] text-[#993e0a] sm:text-[0.75rem]">
-        {label}
-      </span>
-    </div>
-  );
-}
-
-function CountdownSection() {
-  const [timeLeft, setTimeLeft] = useState(getTimeLeft);
-
+function Countdown() {
+  const [now, setNow] = useState(Date.now)
+  const remaining = Math.floor((startTime - now) / 1000)
+  const finished = remaining <= 0
   useEffect(() => {
-    const timer = window.setInterval(() => {
-      setTimeLeft(getTimeLeft());
-    }, 1000);
+    if (finished) return
+    const timer = setInterval(() => setNow(Date.now()), 1000)
+    return () => clearInterval(timer)
+  }, [finished])
 
-    return () => window.clearInterval(timer);
-  }, []);
-
-  const countdownItems = [
-    ["days", "Dana"],
-    ["hours", "Sati"],
-    ["minutes", "Min"],
-    ["seconds", "Sek"],
-  ];
-
+  if (finished) return <h3>Naš dan je stigao!</h3>
   return (
-    <section
-      className="mx-auto w-full max-w-107.5 px-6 pb-4 pt-0 [--frame-gold:#b68d48] md:max-w-140"
-      aria-label="Countdown"
+    <div className="countdown" role="timer">
+      {[
+        ['Dani', 86400, Infinity],
+        ['Sati', 3600, 24],
+        ['Minuti', 60, 60],
+        ['Sekunde', 1, 60],
+      ].map(([label, unit, base]) => (
+        <div key={label} className="countdown-box">
+          <span>{String(Math.floor(remaining / unit) % base).padStart(2, '0')}</span>
+          <small className="caps">{label}</small>
+        </div>
+      ))}
+    </div>
+  )
+}
+function GoogleCalendarLink() {
+  const start = startTime
+  const end = new Date(+start + 10 * 3600000)
+  const utc = (date) => date.toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '')
+  const title = 'Venčanje – ' + wedding.names.join(' i ')
+  const location = wedding.events[0].slice(2, 4).join(', ')
+  const details = wedding.events.map(([time, event, place, address]) =>
+    time + ' ' + event + ' – ' + place + ', ' + address
+  ).join('\n')
+  const google = new URLSearchParams({
+    action: 'TEMPLATE', text: title, dates: utc(start) + '/' + utc(end), location, details,
+    ctz: 'Europe/Belgrade',
+  })
+  return (
+    <a
+      className="line-link"
+      href={'https://calendar.google.com/calendar/render?' + google}
+      target="_blank"
+      rel="noopener noreferrer"
     >
-      <div className="mx-auto text-center text-[var(--frame-gold)]">
-        <div className="relative mx-auto h-[clamp(200px,59vw,326px)] w-full max-w-112 overflow-hidden">
-          <img
-            className="absolute left-1/2 top-0 w-full -translate-x-1/2 select-none"
-            src={assetPath("4.1.png")}
-            alt=""
-          />
-        </div>
+      <CalendarPlus /> Dodaj u Google kalendar
+    </a>
+  )
+}
 
-        <div className="mx-auto mt-5 flex max-w-88 items-center justify-center gap-5">
-          <span className="h-px flex-1 bg-[var(--frame-gold)]" />
-          <p className="whitespace-nowrap font-['Playwrite_GB_J',cursive] text-[1.45rem] italic leading-none">
-            07/10/2026
-          </p>
-          <span className="h-px flex-1 bg-[var(--frame-gold)]" />
-        </div>
-
-        <p className="mt-7 whitespace-nowrap font-['Great_Vibes',cursive] text-[2.7rem] leading-none font-normal">
-          Brojimo zajedno
-        </p>
-
-        <div className="mx-auto mt-8 grid max-w-104 grid-cols-4 gap-2.5 sm:gap-4">
-          {countdownItems.map(([key, label]) => (
-            <CountdownBox key={key} value={timeLeft[key]} label={label} />
-          ))}
-        </div>
+export default function CountdownSection() {
+  return (
+    <section className="dates" aria-label="Odbrojavanje do venčanja">
+      <div className="counter">
+        <h2>Do našeg dana</h2>
+        <Countdown />
+        <GoogleCalendarLink />
       </div>
     </section>
-  );
+  )
 }
 
-export default CountdownSection;

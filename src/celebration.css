@@ -1,0 +1,231 @@
+@import '@fontsource-variable/dm-sans';
+@import '@fontsource/cormorant-garamond/latin-400.css';
+@import '@fontsource/cormorant-garamond/latin-ext-400.css';
+@import '@fontsource/cormorant-garamond/latin-400-italic.css';
+@import '@fontsource/cormorant-garamond/latin-ext-400-italic.css';
+@import '@fontsource/pinyon-script/latin-400.css';
+@import '@fontsource/pinyon-script/latin-ext-400.css';
+@import '@fontsource/playfair-display/latin-500-italic.css';
+@import '@fontsource/quicksand/latin-600.css';
+
+.closing {
+  --paper: #fffaf4;
+  --swatch-paper: #e0ad4f;
+  --ink: var(--gold-text);
+  --pen: 'Pinyon Script', cursive;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --hairline: color-mix(in srgb, var(--accent) 44%, transparent);
+  --line: color-mix(in srgb, var(--ink) 24%, transparent);
+  --section-gap: clamp(48px, 6vw, 76px);
+  color: var(--ink);
+  text-align: center;
+  font: 400 16px 'DM Sans Variable', sans-serif;
+}
+.closing h2 {
+  font: 400 clamp(34px, 3.6vw, 48px)/1.2 var(--pen);
+  text-wrap: balance;
+}
+.program, .dates, .closing .rsvp {
+  width: min(100% - 36px, 1160px);
+  margin-inline: auto;
+}
+.program {
+  padding-top: 12px;
+  display: grid;
+  row-gap: 32px;
+}
+.program-stop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.event-medallion {
+  width: clamp(88px, 9vw, 110px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  position: relative;
+}
+/* All three illustrations occupy the same area of their original canvas. */
+.event-medallion img {
+  position: absolute;
+  max-width: none;
+  width: 320%;
+  left: -112%;
+  top: -14%;
+}
+.program-stop time {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 8px 0 12px;
+  font: italic 500 clamp(22px, 2.1vw, 28px)/1.2 'Playfair Display', Georgia, serif;
+  letter-spacing: .03em;
+}
+.program-stop time::before, .program-stop time::after {
+  content: '';
+  width: clamp(42px, 12vw, 64px);
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--accent));
+}
+.program-stop time::after { transform: scaleX(-1); }
+.program-stop p {
+  margin-block: 5px;
+  font: 400 clamp(20px, 1.8vw, 23px)/1.35 var(--serif);
+}
+@media (min-width: 900px) {
+  .program {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding-top: 28px;
+  }
+  .program-stop + .program-stop {
+    border-inline-start: 1px solid var(--hairline);
+  }
+}
+@media (max-width: 365px) {
+  .closing h2 { font-size: 31px; }
+}
+.dates, .closing .rsvp { margin-top: var(--section-gap); }
+.counter {
+  max-width: 520px;
+  margin-inline: auto;
+}
+.counter h3 { margin: 28px auto; font: 400 30px var(--serif); }
+.countdown {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 26px auto 18px;
+}
+.countdown-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.countdown-box + .countdown-box {
+  border-left: 1px solid color-mix(in srgb, currentColor 27%, transparent);
+}
+.countdown-box span {
+  font: italic 500 34px/1 'Playfair Display', Georgia, serif;
+}
+.countdown-box .caps {
+  margin-top: 8px;
+  font: 600 8px/1 Quicksand, sans-serif;
+  letter-spacing: .12em;
+  opacity: 1;
+}
+@media (min-width: 720px) {
+
+  .countdown-box span {
+    font-size: 46px;
+  }
+  .countdown-box .caps {
+    font-size: 9px;
+  }
+}
+
+.closing .action, .line-link {
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  transition: .3s;
+  font-weight: 500;
+}
+.closing .action svg, .line-link svg {
+  width: 17px;
+  height: 17px;
+  stroke-width: 1.6;
+}
+.line-link {
+  min-height: 44px;
+  gap: 7px;
+  padding-inline: 3px;
+  background: linear-gradient(var(--hairline), var(--hairline)) center bottom 6px / 100% 1px no-repeat;
+}
+.line-link:hover { opacity: .7; }
+.closing button:enabled { cursor: pointer; }
+.reply-intro h2 { margin-bottom: 16px; }
+.rsvp .reply-instruction {
+  max-width: 18em;
+  margin: 0 auto 24px;
+  text-wrap: balance;
+}
+.signature p, .rsvp .reply-instruction {
+  font: italic 400 clamp(22px, 2vw, 31px)/1.45 var(--serif);
+}
+.reply-card { font-family: inherit; }
+.reply-card h3 { letter-spacing: -.03em; }
+.reply-card form {
+  display: grid;
+  text-align: left;
+  width: 100%;
+  margin: auto;
+}
+.reply-card label { display: block; font-size: 14px; font-weight: 550; }
+.reply-card label small { font-weight: 400; font-size: 13px; }
+.reply-card input, .reply-card textarea {
+  width: 100%;
+  display: block;
+  resize: vertical;
+  font-size: 16px;
+  font-weight: 400;
+}
+.reply-card ::placeholder { color: currentColor; opacity: .62; }
+html:has(.reply-card[open]) { overflow: hidden; }
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+.farewell {
+  position: relative;
+  isolation: isolate;
+  color: var(--accent);
+  padding: var(--section-gap) 24px 40px;
+}
+.farewell .bouquet {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  width: min(31%, 360px);
+  bottom: -3%;
+  --paper: #f7f7f7;
+}
+.foot-west { left: -2%; }
+.foot-east { right: -2%; transform: scaleX(-1); }
+@media (max-width: 850px) {
+  .farewell .bouquet { width: 30%; bottom: 1%; }
+}
+@media (max-width: 425px) {
+  .farewell .bouquet { bottom: 9%; }
+}
+.farewell a { font-size: 12px; }
+.signature { margin-bottom: 46px; }
+.signature time { color: var(--accent); letter-spacing: .32em; }
+.wedding-logo {
+  width: clamp(143px, 14vw, 184px);
+  margin: 20px auto;
+  color: var(--accent);
+  --paper: #ededed;
+}
+
+.flourish {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  color: var(--accent);
+  margin: 0 auto 22px;
+}
+.flourish::before, .flourish::after {
+  content: "";
+  width: min(18vw, 105px);
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--hairline));
+}
+.flourish::after { transform: scaleX(-1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .closing *, .border-trace path { transition: none; animation: none; }
+}
+

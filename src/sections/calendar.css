@@ -89,6 +89,29 @@
   place-items: center;
   height: 10cqw;
 }
-.month-grid time > * { grid-area: 1 / 1; }
-.month-grid svg { width: 11cqw; height: 11cqw; filter: drop-shadow(0 2px 2px #93682636); }
-.month-grid span { z-index: 1; color: white; margin-top: .1cqw; }
+.month-grid time {
+  position: relative;
+  width: 100%;
+}
+.month-grid time svg {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  translate: -50% -50%;
+  width: 11cqw;
+  height: 11cqw;
+  filter: drop-shadow(0 2px 2px #93682636);
+}
+.month-grid time span {
+  position: relative;
+  color: white;
+  line-height: 1;
+  transform: translateY(-3%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .month-grid time svg { animation: heartbeat 2.5s ease-in-out infinite; }
+}
+@keyframes heartbeat {
+  0%, 16%, 32%, 100% { transform: scale(1); }
+  9% { transform: scale(1.08); }
+  22% { transform: scale(1.055); }
+}

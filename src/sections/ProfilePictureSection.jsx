@@ -13,8 +13,8 @@ function ProfilePictureSection() {
         alt=""
       />
 
-      <div className="profile-frame-shell relative z-20 mx-auto aspect-[3/4] w-[clamp(286px,70vw,360px)] overflow-hidden bg-white/45 p-[clamp(7px,1.8vw,9px)] shadow-[0_22px_55px_rgb(80_72_58_/_0.11)] md:w-90">
-        <div className="portrait profile-photo-mask relative h-full w-full overflow-hidden bg-[var(--frame-gold)] shadow-[inset_0_0_0_1px_rgb(255_255_255_/_0.22)] after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:content-[''] after:shadow-[inset_0_1px_0_rgb(255_255_255_/_0.34),inset_0_-1px_0_rgb(96_66_25_/_0.2)]">
+      <div className="profile-frame-shell relative z-20 mx-auto aspect-[3/4] w-[clamp(286px,70vw,360px)] overflow-hidden bg-white/45 shadow-[0_22px_55px_rgb(80_72_58_/_0.11)] md:w-90">
+        <div className="portrait profile-photo-mask absolute inset-[clamp(7px,1.8vw,9px)] overflow-hidden bg-[var(--frame-gold)] shadow-[inset_0_0_0_1px_rgb(255_255_255_/_0.22)] after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:content-[''] after:shadow-[inset_0_1px_0_rgb(255_255_255_/_0.34),inset_0_-1px_0_rgb(96_66_25_/_0.2)]">
           <img
             className="block h-full w-full object-cover object-[48%_50%]"
             src={assetPath("profilepic.jpg")}
@@ -35,5 +35,3 @@ function ProfilePictureSection() {
 }
 
 export default ProfilePictureSection;
-
-

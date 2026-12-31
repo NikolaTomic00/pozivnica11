@@ -1,3 +1,4 @@
+import { connected, submitAttendance } from './attendance'
 import { useRef, useState } from 'react'
 import { ArrowRight, Minus, Plus, X } from 'lucide-react'
 import { dateParts, wedding } from '../lib/wedding'
@@ -27,6 +28,7 @@ export default function RSVPSection() {
   const [attending, setAttending] = useState(true)
   const [count, setCount] = useState(0)
   const [status, setStatus] = useState('ready')
+  const [failure, setFailure] = useState('')
   async function send(e) {
     e.preventDefault()
     if (status === 'busy') return
@@ -38,7 +40,8 @@ export default function RSVPSection() {
     const values = formValues(data, attending)
     setStatus('busy')
     try {
-      await fetch(formEndpoint, {
+      if (connected) await submitAttendance(data, attending, count)
+      else await fetch(formEndpoint, {
         method: 'POST',
         mode: 'no-cors',
         body: values,
@@ -48,7 +51,8 @@ export default function RSVPSection() {
       setCount(0)
       setAttending(true)
       setStatus(dialog.current?.open ? 'sent' : 'ready')
-    } catch {
+    } catch (error) {
+      setFailure(connected ? error.message : '')
       setStatus('error')
     }
   }
@@ -116,7 +120,7 @@ export default function RSVPSection() {
             <textarea
               name="guests"
               rows="2"
-              placeholder="Unesite imena gostiju koji dolaze sa vama"
+              placeholder="Jedno ime po redu ili odvojite imena zarezom"
               maxLength={1000}
               required
             />
@@ -127,7 +131,7 @@ export default function RSVPSection() {
           <textarea name="message" rows="3" placeholder={attending ? 'Napišite nam poruku…' : 'Žao mi je što ne mogu da dođem…'} maxLength={2000} />
         </label>
         {status === 'error' && (
-          <p role="alert">Slanje nije uspelo. Proverite internet vezu i pokušajte ponovo.</p>
+          <p role="alert">{failure || 'Slanje nije uspelo. Proverite internet vezu i pokušajte ponovo.'}</p>
         )}
         <button className="action" disabled={status === 'busy'}>
           {status === 'busy' ? 'Šalje se…' : 'Pošalji odgovor'}

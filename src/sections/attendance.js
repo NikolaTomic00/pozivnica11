@@ -1,13 +1,13 @@
 const local = import.meta.env.DEV
-export const connected = local || Boolean(import.meta.env.VITE_EVENT_ID)
+export const connected = true
 let pending
 export async function submitAttendance(data, attending, count) {
   const guests = attending && count ? String(data.get('guests') || '').split(/[,;\n]+/).map(s => s.trim()).filter(Boolean) : []
   if (attending && guests.length !== count) throw new Error('Unesite po jedno ime za svakog dodatnog gosta, odvojeno zarezom ili novim redom.')
-  const payload = { eventId: local ? 'pozivnica11' : import.meta.env.VITE_EVENT_ID, name: data.get('name').trim(), attending, guests, message: data.get('message').trim() }
+  const payload = { eventId: import.meta.env.VITE_EVENT_ID || 'pozivnica11', name: data.get('name').trim(), attending, guests, message: data.get('message').trim() }
   const key = JSON.stringify(payload)
   if (pending?.key !== key) pending = { key, requestId: crypto.randomUUID() }
-  const endpoint = local ? 'http://127.0.0.1:3000/api/rsvp' : import.meta.env.VITE_RSVP_API
+  const endpoint = local ? 'http://127.0.0.1:3000/api/rsvp' : import.meta.env.VITE_RSVP_API || 'https://www.epozivnice.online/api/rsvp'
   if (!endpoint) throw new Error('Nedostaje adresa za potvrde.')
   let response
   try {

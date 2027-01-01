@@ -1,6 +1,6 @@
 import { connected, submitAttendance } from './attendance'
 import { Fragment, useRef, useState } from 'react'
-import { ArrowRight, LoaderCircle, Minus, Plus, X } from 'lucide-react'
+import { ArrowRight, Heart, Minus, Plus, X } from 'lucide-react'
 import { dateParts, wedding } from '../lib/wedding'
 import WeddingLogo from '../components/WeddingLogo'
 import '../rsvp.css'
@@ -147,7 +147,7 @@ export default function RSVPSection() {
         )}
         <button className="action" aria-busy={status === 'busy'} disabled={status === 'busy'}>
           {status === 'busy' ? 'Šalje se…' : 'Pošalji odgovor'}
-          {status === 'busy' ? <LoaderCircle className="rsvp-spinner" aria-hidden="true" /> : <ArrowRight />}
+          {status === 'busy' ? <span className="rsvp-spinner" aria-hidden="true"><Heart fill="currentColor" /></span> : <ArrowRight />}
         </button>
       </form>
     )

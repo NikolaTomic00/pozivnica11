@@ -229,3 +229,12 @@
     gap: 13px;
   }
 }
+
+@keyframes rsvp-spin {
+  to { transform: rotate(1turn); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .reply-card .rsvp-spinner {
+    animation: rsvp-spin .75s linear infinite;
+  }
+}

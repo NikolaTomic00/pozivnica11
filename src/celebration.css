@@ -196,8 +196,14 @@ html:has(.reply-card[open]) { overflow: hidden; }
 @media (max-width: 850px) {
   .farewell .bouquet { width: 30%; bottom: 1%; }
 }
-@media (max-width: 425px) {
-  .farewell .bouquet { bottom: 9%; }
+@media (max-width: 600px) {
+  .farewell .bouquet {
+    width: min(34%, 180px);
+    bottom: 56px;
+    /* Keep the outlines and finer petal and leaf strokes legible at phone sizes. */
+    stroke-width: 2;
+    --bouquet-detail: .85;
+  }
 }
 .farewell a { font-size: 12px; }
 .signature { margin-bottom: 46px; }

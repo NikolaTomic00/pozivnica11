@@ -4,7 +4,7 @@ function Leaf({ x, y, a, s = 1, flip = 1 }) {
     <g transform={`translate(${x} ${y}) rotate(${a}) scale(${s * flip} ${s})`}>
       <path d="M0 0C-19-31 2-59 22-77C14-59 28-25 0 0Z" fill="currentColor" fillOpacity=".11" />
       <path d="M-1 5C1-24 6-51 22-77" />
-      <g strokeWidth=".54">
+      <g strokeWidth="var(--bouquet-detail, .54)">
         {Array.from({ length: 12 }, (_, i) => {
           const t = i / 12,
             y = -6 - t * 63,
@@ -31,7 +31,7 @@ function Blossom({ x, y, a = 0, s = 1 }) {
             d="M0 0C-18-4-43-14-44-38Q-45-49-36-48C-36-62-22-55-18-64Q-12-69-6-63Q2-71 8-64Q17-66 20-58C35-58 39-49 36-41C43-25 23-9 0 0Z"
           />
           <path d="M-39-44Q-35-47-34-40M-32-51Q-24-52-21-56M-14-61Q-11-59-9-51M5-61L4-56M21-54Q26-51 22-43M32-46Q32-35 26-32" />
-          <g strokeWidth=".54">
+          <g strokeWidth="var(--bouquet-detail, .54)">
             {Array.from({ length: 18 }, (_, i) => {
               let d = (i - 9) * 3.7
               return (

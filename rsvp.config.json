@@ -1,0 +1,20 @@
+{
+  "mode": "demo",
+  "eventId": "3a902256-192d-4d26-ae62-338ca462d0a8",
+  "slug": "pozivnica11",
+  "couple": "Milica i Dušan",
+  "day": "2027-10-07",
+  "maxAdditionalGuests": 9,
+  "allowDecline": true,
+  "showGuestNames": true,
+  "requireGuestNames": false,
+  "showMessage": true,
+  "showMenu": true,
+  "menuOptions": [
+    "Standardni",
+    "Vegetarijanski",
+    "Posni"
+  ],
+  "showAllergies": false,
+  "showTransport": false
+}

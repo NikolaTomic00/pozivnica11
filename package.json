@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "rsvp:draft": "node scripts/check-rsvp.mjs --draft",
+    "rsvp:check": "node scripts/check-rsvp.mjs && node scripts/test-rsvp.mjs",
+    "build": "node scripts/check-rsvp.mjs --release && vite build",
     "lint": "eslint .",
     "preview": "vite preview"
   },

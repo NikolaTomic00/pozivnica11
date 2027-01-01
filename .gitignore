@@ -27,3 +27,6 @@ dist-ssr
 /.audio-work/
 /music-*.dat
 /music-*.wav
+
+.env*
+.vercel/

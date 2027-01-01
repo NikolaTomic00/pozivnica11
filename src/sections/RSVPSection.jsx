@@ -1,75 +1,13 @@
-import { connected, submitAttendance } from './attendance'
-import { Fragment, useRef, useState } from 'react'
-import { ArrowRight, Heart, Minus, Plus, X } from 'lucide-react'
+import RsvpForm from '../RsvpForm'
+import { useRef, useState } from 'react'
+import { X } from 'lucide-react'
 import { dateParts, wedding } from '../lib/wedding'
 import WeddingLogo from '../components/WeddingLogo'
 import '../rsvp.css'
 
-function Menu({ label }) {
-  return (
-    <label>
-      {label} <small>(opciono)</small>
-      <select name="menus" defaultValue="">
-        <option value="">Izaberite meni</option>
-        <option>Standardni</option>
-        <option>Vegetarijanski</option>
-        <option>Posni</option>
-      </select>
-    </label>
-  )
-}
-
-const formEndpoint = 'https://docs.google.com/forms/d/e/1FAIpQLSdmWj9fsw7zgAPd_51eBlPMMvcSGrxClSnLJPzPWzSSJNHqAQ/formResponse'
-
-// The original Google form stores first and last names separately and has no attendance field.
-function formValues(data, attending) {
-  const [firstName, ...surname] = data.get('name').trim().split(/\s+/)
-  const values = new URLSearchParams({
-    pageHistory: '0',
-    'entry.627196986': firstName,
-    'entry.867960471': surname.join(' '),
-    'entry.906443455': data.getAll('guests').join('\n'),
-    'entry.1244991425': [
-      '[' + wedding.names.join(' i ') + '] ' + (attending ? 'Dolazim' : 'Ne dolazim'),
-      data.get('message').trim(),
-    ].join('\n').trim(),
-  })
-  if (attending) values.set('entry.486670380', data.get('count') === '0' ? 'samo ja' : data.get('count'))
-  return values
-}
 export default function RSVPSection() {
   const dialog = useRef(null)
-  const [attending, setAttending] = useState(true)
-  const [count, setCount] = useState(0)
   const [status, setStatus] = useState('ready')
-  const [failure, setFailure] = useState('')
-  async function send(e) {
-    e.preventDefault()
-    if (status === 'busy') return
-    const data = new FormData(e.currentTarget)
-    if (!data.get('name').trim()) {
-      e.currentTarget.elements.namedItem('name').focus()
-      return
-    }
-    const values = formValues(data, attending)
-    setStatus('busy')
-    try {
-      if (connected) await submitAttendance(data, attending, count)
-      else await fetch(formEndpoint, {
-        method: 'POST',
-        mode: 'no-cors',
-        body: values,
-        signal: AbortSignal.timeout(18000),
-      })
-      dialog.current?.querySelector('form')?.reset()
-      setCount(0)
-      setAttending(true)
-      setStatus(dialog.current?.open ? 'sent' : 'ready')
-    } catch (error) {
-      setFailure(connected ? error.message : '')
-      setStatus('error')
-    }
-  }
   const content =
     status === 'sent' ? (
       <div className="success" role="status">
@@ -78,78 +16,7 @@ export default function RSVPSection() {
         <p>Vaš odgovor je poslat.</p>
       </div>
     ) : (
-      <form onSubmit={send}>
-        <div className="attendance" role="group" aria-labelledby="attendance-label">
-          <span id="attendance-label">Dolazim</span>
-          {[true, false].map((value) => (
-            <button
-              key={String(value)}
-              type="button"
-              aria-pressed={attending === value}
-              onClick={() => setAttending(value)}
-            >
-              {value ? 'Da' : 'Ne'}
-            </button>
-          ))}
-        </div>
-        <label>
-          Ime i prezime
-          <input
-            name="name"
-            autoComplete="name"
-            placeholder="Vaše ime i prezime"
-            required
-            pattern=".*\S.*"
-            maxLength={100}
-          />
-        </label>
-        {attending && <Menu label="Vaš meni" />}
-        {attending && (
-          <div className="guests">
-            <span id="guest-label">Broj dodatnih gostiju</span>
-            <div role="group" aria-labelledby="guest-label">
-              <button
-                type="button"
-                aria-label="Smanji broj gostiju"
-                disabled={!count}
-                onClick={() => setCount(count - 1)}
-              >
-                <Minus />
-              </button>
-              <output aria-live="polite">{count}</output>
-              <input type="hidden" name="count" value={count} />
-              <button
-                type="button"
-                aria-label="Povećaj broj gostiju"
-                disabled={count === 9}
-                onClick={() => setCount(count + 1)}
-              >
-                <Plus />
-              </button>
-            </div>
-          </div>
-        )}
-        {attending && Array.from({ length: count }, (_, index) => (
-          <Fragment key={index}>
-            <label>
-              Dodatni gost {index + 1} <small>(opciono)</small>
-              <input name="guests" placeholder="Ime i prezime" autoComplete="off" maxLength={100} />
-            </label>
-            <Menu label={`Meni za gosta ${index + 1}`} />
-          </Fragment>
-        ))}
-        <label>
-          Poruka za mladence <small>(opciono)</small>
-          <textarea name="message" rows="3" placeholder={attending ? 'Napišite nam poruku…' : 'Žao mi je što ne mogu da dođem…'} maxLength={2000} />
-        </label>
-        {status === 'error' && (
-          <p role="alert">{failure || 'Slanje nije uspelo. Proverite internet vezu i pokušajte ponovo.'}</p>
-        )}
-        <button className="action" aria-busy={status === 'busy'} disabled={status === 'busy'}>
-          {status === 'busy' ? 'Šalje se…' : 'Pošalji odgovor'}
-          {status === 'busy' ? <span className="rsvp-spinner" aria-hidden="true"><Heart fill="currentColor" /></span> : <ArrowRight />}
-        </button>
-      </form>
+      <RsvpForm wedding={wedding} onSent={() => { if (dialog.current?.open) setStatus('sent') }} />
     )
   return (
     <section id="potvrda" className="rsvp block">

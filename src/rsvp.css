@@ -97,6 +97,14 @@
 .reply-card form {
   gap: 19px;
 }
+.reply-card select {
+  width: 100%;
+  display: block;
+  font: inherit;
+  font-size: 16px;
+  color: inherit;
+}
+.reply-card select,
 .reply-card input:not([type='hidden']),
 .reply-card textarea {
   background: var(--input-paper);
@@ -116,7 +124,7 @@
 .reply-card textarea[name='message'] {
   height: 88px;
 }
-.reply-card :is(input, textarea):focus {
+.reply-card :is(input, textarea, select):focus {
   outline: 1px solid var(--accent);
   outline-offset: 0;
   box-shadow: 0 0 0 4px var(--control-tint);

@@ -1,9 +1,23 @@
 import { connected, submitAttendance } from './attendance'
-import { useRef, useState } from 'react'
+import { Fragment, useRef, useState } from 'react'
 import { ArrowRight, Minus, Plus, X } from 'lucide-react'
 import { dateParts, wedding } from '../lib/wedding'
 import WeddingLogo from '../components/WeddingLogo'
 import '../rsvp.css'
+
+function Menu({ label }) {
+  return (
+    <label>
+      {label} <small>(opciono)</small>
+      <select name="menus" defaultValue="">
+        <option value="">Izaberite meni</option>
+        <option>Standardni</option>
+        <option>Vegetarijanski</option>
+        <option>Posni</option>
+      </select>
+    </label>
+  )
+}
 
 const formEndpoint = 'https://docs.google.com/forms/d/e/1FAIpQLSdmWj9fsw7zgAPd_51eBlPMMvcSGrxClSnLJPzPWzSSJNHqAQ/formResponse'
 
@@ -14,7 +28,7 @@ function formValues(data, attending) {
     pageHistory: '0',
     'entry.627196986': firstName,
     'entry.867960471': surname.join(' '),
-    'entry.906443455': (data.get('guests') || '').trim().replace(/\r?\n/g, ', '),
+    'entry.906443455': data.getAll('guests').join('\n'),
     'entry.1244991425': [
       '[' + wedding.names.join(' i ') + '] ' + (attending ? 'Dolazim' : 'Ne dolazim'),
       data.get('message').trim(),
@@ -89,6 +103,7 @@ export default function RSVPSection() {
             maxLength={100}
           />
         </label>
+        {attending && <Menu label="Vaš meni" />}
         {attending && (
           <div className="guests">
             <span id="guest-label">Broj dodatnih gostiju</span>
@@ -114,18 +129,15 @@ export default function RSVPSection() {
             </div>
           </div>
         )}
-        {attending && count > 0 && (
-          <label>
-            Imena dodatnih gostiju
-            <textarea
-              name="guests"
-              rows="2"
-              placeholder="Jedno ime po redu ili odvojite imena zarezom"
-              maxLength={1000}
-              required
-            />
-          </label>
-        )}
+        {attending && Array.from({ length: count }, (_, index) => (
+          <Fragment key={index}>
+            <label>
+              Dodatni gost {index + 1} <small>(opciono)</small>
+              <input name="guests" placeholder="Ime i prezime" autoComplete="off" maxLength={100} />
+            </label>
+            <Menu label={`Meni za gosta ${index + 1}`} />
+          </Fragment>
+        ))}
         <label>
           Poruka za mladence <small>(opciono)</small>
           <textarea name="message" rows="3" placeholder={attending ? 'Napišite nam poruku…' : 'Žao mi je što ne mogu da dođem…'} maxLength={2000} />

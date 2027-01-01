@@ -2,9 +2,10 @@ const local = import.meta.env.DEV
 export const connected = true
 let pending
 export async function submitAttendance(data, attending, count) {
-  const guests = attending && count ? String(data.get('guests') || '').split(/[,;\n]+/).map(s => s.trim()).filter(Boolean) : []
-  if (attending && guests.length !== count) throw new Error('Unesite po jedno ime za svakog dodatnog gosta, odvojeno zarezom ili novim redom.')
+  const guests = attending ? data.getAll('guests').map(name => name.trim()) : []
+  if (attending && guests.length !== count) throw new Error('Proverite broj dodatnih gostiju.')
   const payload = { eventId: import.meta.env.VITE_EVENT_ID || '3a902256-192d-4d26-ae62-338ca462d0a8', slug: import.meta.env.VITE_EVENT_SLUG || 'pozivnica11', name: data.get('name').trim(), attending, guests, message: data.get('message').trim() }
+  if (attending) payload.menus = data.getAll('menus')
   const key = JSON.stringify(payload)
   if (pending?.key !== key) pending = { key, requestId: crypto.randomUUID() }
   const endpoint = local ? 'http://127.0.0.1:3000/api/rsvp' : import.meta.env.VITE_RSVP_API || 'https://www.epozivnice.online/api/rsvp'

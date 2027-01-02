@@ -1,35 +1,22 @@
-import Initials from './Initials'
-
-function Laurel() {
-  return (
-    <g strokeLinecap="round" strokeLinejoin="round">
-      <path d="M115 190C57 181 16 143 24 79M44 151Q27 136 14 133M33 132Q32 114 40 102" />
-      {[[24,83,-12],[24,100,-42],[27,112,26],[31,124,-56],[40,142,0],
-        [48,154,-68],[59,163,8],[71,171,-80],[88,180,32]].map(([x,y,angle]) => (
-        <g key={y} transform={'translate('+x+' '+y+') rotate('+angle+')'}>
-          <path d="M0 0Q-9-10 0-24Q8-9 0 0Z" fill="currentColor" fillOpacity=".13"/>
-          <path d="M0 0Q-2-8 0-18" strokeWidth=".8"/>
-        </g>
-      ))}
-      <circle cx="12" cy="132" r="2.5" fill="currentColor" />
-      <circle cx="41" cy="100" r="2" />
-      <circle cx="19" cy="70" r="1.6" fill="currentColor" />
-    </g>
-  )
-}
+import EngagementRing from './EngagementRing'
 
 export default function WeddingLogo() {
   return (
-    <svg className="wedding-logo" viewBox="0 0 220 208" fill="none" stroke="currentColor"
-      strokeWidth="1.35" role="img" aria-label="Monogram Milice i Dušana">
-      <path d="M99 28C23 38 21 154 99 177M121 28C197 38 199 154 121 177" />
-      <path d="M92 25C30 41 24 109 57 151M128 25C190 41 196 109 163 151" strokeWidth=".75"/>
-      <path d="M110 7Q112 24 122 27Q112 30 110 44Q108 30 98 27Q108 24 110 7Z"
-        fill="currentColor" stroke="none"/>
-      <path d="M97 19L94 14M123 19L126 14M110 181l4 6-4 6-4-6Z"/>
-      <Laurel />
-      <g transform="translate(220 0) scale(-1 1)"><Laurel /></g>
-      <g transform="translate(5 -2) scale(.95)" className="logo-type"><Initials /></g>
+    <svg className="wedding-logo" viewBox="0 0 1240 1150" fill="none" stroke="currentColor"
+      role="img" aria-label="Monogram Milice i Dušana">
+      <path d="M483 151a470 470 0 1 0 274 0" strokeWidth="10" />
+      <g transform="translate(620 137) scale(3.55) translate(-33 -38)" strokeWidth="2.3">
+        <EngagementRing />
+      </g>
+      <g fill="currentColor" stroke="none">
+        <circle cx="517" cy="140" r="10" />
+        <circle cx="723" cy="140" r="10" />
+        {/* Roman M */}
+        <path d="M300 285H427L546 548 662 285H768V293Q710 293 710 343V629Q710 677 768 677V686H562V677Q619 677 619 629V409L492 692H486L371 341V617Q371 677 430 677V686H296V677Q357 677 357 617V350Q357 293 300 293Z" />
+        {/* Swash D */}
+        <path fillRule="evenodd" stroke="var(--paper)" strokeWidth="4" paintOrder="stroke"
+          d="M824 514C762 522 720 631 656 749C569 913 510 954 447 954C362 954 388 840 508 840C625 840 705 937 824 897C1000 839 1055 500 753 493C482 485 330 758 477 758C584 758 672 667 759 667C818 667 811 721 791 745Q788 767 806 752C846 692 804 652 753 655C642 662 567 744 477 744C357 744 508 503 746 504C964 504 907 886 763 897C680 903 603 827 507 827C362 827 337 967 447 967C598 967 676 852 742 696C794 573 795 531 824 514Z" />
+      </g>
     </svg>
   )
 }
